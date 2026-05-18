@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Міні сайт</title>
+
+<style>
+:root {
+    --bg-color: white;
+    --text-color: black;
+    --main-color: royalblue;
+    --padding: 20px;
+    --radius: 10px;
+}
+
+.dark-theme {
+    --bg-color: #222;
+    --text-color: white;
+    --main-color: orange;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial;
+    padding: var(--padding);
+}
+
+.card {
+    background: var(--main-color);
+    padding: var(--padding);
+    border-radius: var(--radius);
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body class="dark-theme">
+
+<h1>Мій міні сайт</h1>
+
+<div class="card">
+    Це блок із CSS-змінними
+</div>
+
+</body>
+</html>
