@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота CSS змінні</title>
+
+    <style>
+        /* ЗАВДАННЯ 1 — оголошення змінних */
+        :root {
+            --main-color: royalblue;
+            --text-color: white;
+            --padding: 20px;
+
+            /* ЗАВДАННЯ 2 */
+            --box-bg: orange;
+
+            /* ЗАВДАННЯ 5 */
+            --bg-color: white;
+            --theme-text: black;
+        }
+
+        /* Темна тема */
+        .dark-theme {
+            --bg-color: #222;
+            --theme-text: white;
+            --main-color: darkorange;
+        }
+
+        /* Основні стилі */
+        body {
+            background: var(--bg-color);
+            color: var(--theme-text);
+            font-family: Arial, sans-serif;
+            padding: var(--padding);
+        }
+
+        /* Блок із змінними */
+        .header {
+            background: var(--main-color);
+            color: var(--text-color);
+            padding: var(--padding);
+            border-radius: 10px;
+        }
+
+        /* ЗАВДАННЯ 2 — однакові блоки */
+        .box {
+            background: var(--box-bg);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        /* ЗАВДАННЯ 3 — область видимості */
+        .container {
+            --box-color: green;
+            margin-top: 20px;
+        }
+
+        .container p {
+            color: var(--box-color);
+        }
+
+        /* поза контейнером змінна не працює */
+        .outside {
+            color: var(--box-color, black);
+        }
+
+        /* ЗАВДАННЯ 4 — fallback */
+        .fallback {
+            color: var(--unknown-color, red);
+        }
+
+        .double-fallback {
+            color: var(--unknown-color, var(--backup-color, blue));
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+
+    <div class="header">
+        <h1>Лабораторна робота CSS-змінні</h1>
+        <p>Приклад використання custom properties</p>
+    </div>
+
+    <!-- ЗАВДАННЯ 2 -->
+    <h2>Однакові блоки</h2>
+
+    <div class="box">Блок 1</div>
+    <div class="box">Блок 2</div>
+    <div class="box">Блок 3</div>
+
+    <!-- ЗАВДАННЯ 3 -->
+    <h2>Область видимості</h2>
+
+    <div class="container">
+        <p>Текст всередині контейнера</p>
+    </div>
+
+    <p class="outside">
+        Текст поза контейнером
+    </p>
+
+    <!-- ЗАВДАННЯ 4 -->
+    <h2>Fallback значення</h2>
+
+    <p class="fallback">
+        Цей текст буде червоний
+    </p>
+
+    <p class="double-fallback">
+        Цей текст буде синій
+    </p>
+
+    <!-- ЗАВДАННЯ 5 -->
+    <h2>Темна тема</h2>
+
+    <p>
+        Для світлої теми забери class="dark-theme" у тегу body.
+    </p>
+
+</body>
+
+</html>
